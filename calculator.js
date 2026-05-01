@@ -1,58 +1,98 @@
 let firstNum = 0;
 let secondNum = 0;
+let result = 0;
 let operator = "";
+let swapToSecond = false;
 
-function add(a, b) {
-    return a + b;
-}
-
-function substract(a, b) {
-    return a - b;
-}
-
-function multiply(a, b) {
-    return a * b;
-}
-
-function divide(a, b) {
-    return a / b;
-}
-
-function operate(a, b, op) {
-    switch (op) {
+function operate() {
+    switch (operator) {
         case "+":
-            return add(a, b);
+            firstNum = firstNum + secondNum;
+            break;
         case "-":
-            return substract(a, b);
+            firstNum = firstNum - secondNum;
+            break;
         case "*":
-            return multiply(a, b);
+            firstNum = firstNum * secondNum;
+            break;
         case "/":
-            return divide(a, b);
+            firstNum = firstNum / secondNum;
+            break;
     }
+    console.log("huh?")
+    swapToSecond = false;
+    operator = "";
+    updateDisplay();
 }
 
 function enterDigit(a) {
-    firstNum = Number(firstNum + "" + a);
+    if (!swapToSecond) {
+        firstNum = Number(firstNum + "" + a);
+    }
+    else {
+        secondNum = Number(secondNum + "" + a)
+    }
+    
     updateDisplay();
 }
 
 function updateDisplay() {
-    display.textContent = firstNum;
+    if (!swapToSecond) {
+        display.textContent = firstNum;
+    }
+    else {
+        display.textContent = secondNum;
+    }
+    
 }
 
 function clear() {
     firstNum = 0;
     secondNum = 0;
+    result = 0;
+    swapToSecond = false;
     updateDisplay();
+}
+
+function swapWorkingNumber() {
+    if (!swapToSecond) {
+        swapToSecond = true;
+    }
+    else {
+        operate();
+    }
 }
 
 const display = document.querySelector(".display");
 
 const buttonAdd = document.querySelector(".add");
+buttonAdd.addEventListener("click", () => {
+    operator = "+";
+    swapWorkingNumber();
+});
+
 const buttonSubstract = document.querySelector(".substract");
+buttonSubstract.addEventListener("click", () => {
+    operator = "-";
+    swapWorkingNumber();
+});
+
 const buttonMultiply = document.querySelector(".multiply");
-const buttonDivide = document.querySelector("divide");
+buttonMultiply.addEventListener("click", () => {
+    operator = "*";
+    swapWorkingNumber();
+});
+
+const buttonDivide = document.querySelector(".divide");
+buttonDivide.addEventListener("click", () => {
+    operator = "/";
+    swapWorkingNumber();
+});
+
 const buttonEqual = document.querySelector(".equal");
+buttonEqual.addEventListener("click", operate);
+
+
 const buttonClear = document.querySelector(".clear");
 buttonClear.addEventListener("click", clear);
 
