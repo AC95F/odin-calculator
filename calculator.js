@@ -1,10 +1,16 @@
 let firstNum = 0;
 let secondNum = 0;
-let result = 0;
 let operator = "";
 let swapToSecond = false;
 
 function operate() {
+    if (secondNum == 0 && operator == "/") {
+        display.textContent = "(ㆆ_ㆆ)";
+        swapToSecond = false;
+        firstNum = 0;
+        secondNum = 0;
+        return;
+    }
     switch (operator) {
         case "+":
             firstNum = firstNum + secondNum;
@@ -19,9 +25,7 @@ function operate() {
             firstNum = firstNum / secondNum;
             break;
     }
-    console.log("huh?")
     swapToSecond = false;
-    operator = "";
     updateDisplay();
 }
 
@@ -49,7 +53,6 @@ function updateDisplay() {
 function clear() {
     firstNum = 0;
     secondNum = 0;
-    result = 0;
     swapToSecond = false;
     updateDisplay();
 }
@@ -61,6 +64,7 @@ function swapWorkingNumber() {
     else {
         operate();
     }
+    secondNum = 0;
 }
 
 const display = document.querySelector(".display");
